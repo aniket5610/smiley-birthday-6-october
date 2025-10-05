@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap"
+      rel="stylesheet" />
+    <link rel="stylesheet" href="do_you_love_me.css" />
+    <title>DO you love me?</title>
+
+
+    
+<script>
+        function playAudio() {
+            var audio = document.getElementById("myAudio");
+            audio.play();
+        }
+    </script>
+  </head>
+  <body>
+
+   <!-- Close button -->
+    <button id="love-btn" style="position: fixed; top: 24px; right: 24px; z-index: 9999; background: #fff; border: 2px solid #ff69b4; border-radius: 50%; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: #ff69b4; box-shadow: 0 2px 8px #ff69b4a0; cursor: pointer; transition: background 0.2s;">&times;</button>
+
+<audio autoplay id="myAudio">
+            <source src="ishq ka jaam haseen.mp3" type="audio/mp3" />
+            Your browser does not support the audio element.
+        </audio>
+
+
+
+    <!-- for more code, visit my tiktok account -->
+    <!-- tiktok "meowish" -->
+
+    <div class="question-container container">
+      <div
+        class="tenor-gif-embed"
+        data-postid="25789758"
+        data-share-method="host"
+        data-width="100%">
+        <a href="https://tenor.com/view/tkthao219-bubududu-gif-25789758"
+          >Tkthao219 Bubududu Sticker</a
+        >from
+        <a href="https://tenor.com/search/tkthao219-stickers"
+          >Tkthao219 Stickers</a
+        >
+      </div>
+      <script
+        type="text/javascript"
+        async
+        src="https://tenor.com/embed.js"></script>
+
+      <h2 class="question">Do you love me?</h2>
+      <div class="button-container">
+        <button class="yes-btn btn js-yes-btn">Yes</button>
+        <button class="no-btn btn js-no-btn">No</button>
+      </div>
+    </div>
+    <div class="result-container container">
+      <!-- Added playsinline and muted to allow autoplay on many Android browsers. Kept controls for user if autoplay is blocked. -->
+      <video class="gif-result" src="cute love gif.mp4" autoplay loop playsinline muted preload="auto" controls></video>
+      <h2>I knew it😍!</h2>
+    </div>
+
+    <div class="cssload-main">
+      <div class="cssload-heart">
+        <span class="cssload-heartL"></span>
+        <span class="cssload-heartR"></span>
+        <span class="cssload-square"></span>
+      </div>
+      <div class="cssload-shadow"></div>
+    </div>
+    <script src="do_you_love_me.js"></script>
+    <script>
+            document.getElementById('love-btn').onclick = function() {
+                 window.location.href = 'index.html';
+            };
+        </script>
+  </body>
+</html>

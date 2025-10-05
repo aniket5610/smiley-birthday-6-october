@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centered Photo</title>
+    <link rel="stylesheet" href="photo.css">
+</head>
+<body>
+    
+    <button id="close-photo-btn" style="position: fixed; top: 24px; right: 24px; z-index: 9999; background: #fff; border: 2px solid #ff69b4; border-radius: 50%; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: #ff69b4; box-shadow: 0 2px 8px #ff69b4a0; cursor: pointer; transition: background 0.2s;">&times;</button>
+
+
+
+
+<!-- Year Buttons Row at Bottom -->
+    <div style="position: fixed; bottom: 70px; left: 50%; transform: translateX(-50%); z-index: 9999; text-align: center;">
+        <div style="font-family: 'Poppins', cursive, sans-serif; font-size: 20px; font-weight: 700; color: #ff69b4; margin-bottom: 6px; letter-spacing: 1px; text-shadow: 0 1px 4px #fff;">Memories by Year</div>
+    </div>
+    <div id="year-buttons-bar" style="position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 9999; display: flex; gap: 12px; background: rgba(255,255,255,0.85); border-radius: 30px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 10px 24px;">
+        <button class="year-btn" data-year="1" style="background: #ff69b4; color: #fff; border: none; border-radius: 20px; padding: 8px 18px; font-size: 16px; font-weight: 600; cursor: pointer;">1</button>
+        <button class="year-btn" data-year="2" style="background: #ff69b4; color: #fff; border: none; border-radius: 20px; padding: 8px 18px; font-size: 16px; font-weight: 600; cursor: pointer;">2</button>
+        <button class="year-btn" data-year="3" style="background: #ff69b4; color: #fff; border: none; border-radius: 20px; padding: 8px 18px; font-size: 16px; font-weight: 600; cursor: pointer;">3</button>
+        <button class="year-btn" data-year="4" style="background: #ff69b4; color: #fff; border: none; border-radius: 20px; padding: 8px 18px; font-size: 16px; font-weight: 600; cursor: pointer;">4</button>
+        <button class="year-btn" data-year="5" style="background: #ff69b4; color: #fff; border: none; border-radius: 20px; padding: 8px 18px; font-size: 16px; font-weight: 600; cursor: pointer;">5</button>
+        <button class="year-btn" data-year="6" style="background: #ff69b4; color: #fff; border: none; border-radius: 20px; padding: 8px 18px; font-size: 16px; font-weight: 600; cursor: pointer;">6</button>
+        <button class="year-btn" data-year="7" style="background: #ff69b4; color: #fff; border: none; border-radius: 20px; padding: 8px 18px; font-size: 16px; font-weight: 600; cursor: pointer;">7</button>
+        <button class="year-btn" data-year="8" style="background: #ff69b4; color: #fff; border: none; border-radius: 20px; padding: 8px 18px; font-size: 16px; font-weight: 600; cursor: pointer;">8</button>
+        <button class="year-btn" data-year="9" style="background: #ff69b4; color: #fff; border: none; border-radius: 20px; padding: 8px 18px; font-size: 16px; font-weight: 600; cursor: pointer;">9</button>
+        <button class="year-btn" data-year="10" style="background: #ff69b4; color: #fff; border: none; border-radius: 20px; padding: 8px 18px; font-size: 16px; font-weight: 600; cursor: pointer;">10</button>
+        <button class="year-btn" data-year="11" style="background: #ff69b4; color: #fff; border: none; border-radius: 20px; padding: 8px 18px; font-size: 16px; font-weight: 600; cursor: pointer;">11</button>
+        <button class="year-btn" data-year="12" style="background: #ff69b4; color: #fff; border: none; border-radius: 20px; padding: 8px 18px; font-size: 16px; font-weight: 600; cursor: pointer;">12</button>
+        <button class="year-btn" data-year="13" style="background: #ff69b4; color: #fff; border: none; border-radius: 20px; padding: 8px 18px; font-size: 16px; font-weight: 600; cursor: pointer;">13</button>
+        <button class="year-btn" data-year="14" style="background: #ff69b4; color: #fff; border: none; border-radius: 20px; padding: 8px 18px; font-size: 16px; font-weight: 600; cursor: pointer;">14</button>
+        <button class="year-btn" data-year="15" style="background: #ff69b4; color: #fff; border: none; border-radius: 20px; padding: 8px 18px; font-size: 16px; font-weight: 600; cursor: pointer;">15</button>
+    </div>
+         <!-- Video Modal Overlay -->
+    <div id="video-modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.85); z-index:10000; align-items:center; justify-content:center;">
+        <div style="position:relative; max-width:90vw; max-height:80vh;">
+            <button id="close-video-modal" style="position:absolute; top:-40px; right:0; background:#fff; color:#ff69b4; border:none; border-radius:50%; width:40px; height:40px; font-size:2rem; cursor:pointer; box-shadow:0 2px 8px #ff69b4a0;">&times;</button>
+            <video id="year-video" controls style="max-width:100%; max-height:70vh; border-radius:18px; background:#000;">
+                <source id="year-video-source" src="" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div id="video-message" style="display:none; color:#fff; text-align:center; font-size:1.3rem; margin-top:20px;"></div>
+        </div>
+    </div>
+
+ <script>
+            document.getElementById('close-photo-btn').onclick = function() {
+                 window.location.href = 'index.html';
+            };
+        </script>
+</body>
+
+
+<script>
+    // Year button video logic
+    const yearVideoMap = {
+        '1': 'video/20231121_123750.mp4',
+        '2': 'video/20240824_102745.mp4',
+        '3': 'video/20241005_123908.mp4',
+        '4': 'video/20241006_182440.mp4',
+        '5': 'video/20250409_125113.mp4',
+        '6': 'video/20250807_132341.mp4',
+        '7': 'video/B612_20211231_003254_595.mp4',
+        '8': 'video/B612_20211231_003345_841.mp4',
+        '9': 'video/km_20230308_2160p_30f_20230308_112446.mp4',
+        '10': 'video/Snapchat-219708787.mp4',
+        '11': 'video/Snapchat-927557158.mp4',
+        '12': 'video/Snapchat-1268422186.mp4',
+        '13': 'video/Snapchat-1453218352.mp4',
+        '14': 'video/Snapchat-1482506424.mp4',
+        '15': 'video/VID_33230519_020723_862.mp4'
+        // Add more years and video paths if available
+    }; document.querySelectorAll('.year-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const year = this.getAttribute('data-year');
+            const modal = document.getElementById('video-modal');
+            const video = document.getElementById('year-video');
+            const source = document.getElementById('year-video-source');
+            const msg = document.getElementById('video-message');
+            const bgMusic = document.getElementById('bg-music');
+            if (bgMusic && !bgMusic.paused) {
+                bgMusic.pause();
+            }
+            if (yearVideoMap[year]) {
+                source.src = yearVideoMap[year];
+                video.style.display = 'block';
+                msg.style.display = 'none';
+                video.load();
+            } else {
+                video.style.display = 'none';
+                msg.textContent = 'No video available for ' + year + '. Try another year!';
+                msg.style.display = 'block';
+            }
+            modal.style.display = 'flex';
+        });
+    });
+    document.getElementById('close-video-modal').onclick = function() {
+        const modal = document.getElementById('video-modal');
+        const video = document.getElementById('year-video');
+        const bgMusic = document.getElementById('bg-music');
+        video.pause();
+        modal.style.display = 'none';
+        if (bgMusic && bgMusic.paused) {
+            bgMusic.play();
+        }
+    };
+
+    
+    </script>
+
+    <div class="number-buttons">
+        <button class="number-btn" data-num="1">1</button>
+        <button class="number-btn" data-num="2">2</button>
+        <button class="number-btn" data-num="3">3</button>
+        <button class="number-btn" data-num="4">4</button>
+        <button class="number-btn" data-num="5">5</button>
+        <button class="number-btn" data-num="6">6</button>
+        <button class="number-btn" data-num="7">7</button>
+        <button class="number-btn" data-num="8">8</button>
+        <button class="number-btn" data-num="9">9</button>
+        <button class="number-btn" data-num="10">10</button>
+    </div>
+    <div class="photo-modal" id="photoModal">
+        <div class="photo-modal-content">
+            <button class="close-photo-btn" id="closePhotoModal">&times;</button>
+            <img id="modalPhoto" src="" alt="Photo" />
+            <audio id="modalAudio" controls autoplay loop>
+                <source id="audioSource" src="" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+        </div>
+    </div>
+    <img src="ima/mai.jpg" alt="Centered Photo" class="center-image">
+    <div class="year-buttons">
+        <button class="year-btn" data-year="2020">2020</button>
+        <button class="year-btn" data-year="2021">2021</button>
+        <button class="year-btn" data-year="2022">2022</button>
+        <button class="year-btn" data-year="2023">2023</button>
+        <button class="year-btn" data-year="2024">2024</button>
+    </div>
+    <div class="modal" id="videoModal">
+        <div class="modal-content">
+            <button class="close-btn" id="closeModal">&times;</button>
+            <video id="yearVideo" controls>
+                <source id="videoSource" src="" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+</body>
+<script>
+    // Map numbers to photo URLs and music URLs (replace with your own if needed)
+    const photoMap = {
+        1: "ima/20230908_130013.jpg",
+        2: "ima/20241005_123724.jpg",
+        3: "ima/20241109_124847.jpg",
+        4: "ima/IMG-20250218-WA0042.jpg",
+        5: "ima/photo_blob0.271439816.jpg",
+        6: "ima/Screenshot_20230203_012836_Photos.jpg",
+        7: "ima/Screenshot_20240126_021846_Photos.jpg",
+        8: "ima/Screenshot_20251005_231250_Gallery.jpg",
+        9: "ima/Snapchat-714758540.jpg",
+        10: "ima/Snapchat-1624576565.jpg"
+    };
+    const musicMap = {
+        1: "som/Ehsaas _ Faheem Abdullah 🤍✨ Status Lyrics edit 💫(MP3_160K).mp3",
+        2: "som/Facebook 2417450215316653(MP3).mp3",
+        3: "som/HASEEN - TALWIINDER_ NDS_ RIPPY (Official Visualizer)(MP3_160K).mp3",
+        4: "som/Tum bin main dekhu toh... 🦋🌼🍁 _song _lyrics _lovesong _music _songlyrics _sad(MP3_160K).mp3",
+        5: "som/Unconfirmed_download_https___www.facebook.com_share_r_1AFvvcYTi1_(MP3).mp3",
+        6: "som/Unconfirmed_download_https___www.facebook.com_share_r_1BfAV9YEe7_(MP3).mp3",
+        7: "som/Unconfirmed_download_https___www.facebook.com_share_r_1CZ217NoxJ_(MP3).mp3",
+        8: "som/Unconfirmed_download_https___www.facebook.com_share_r_14EZCywdZ8u_(MP3).mp3",
+        9: "som/Tum bin main dekhu toh... 🦋🌼🍁 _song _lyrics _lovesong _music _songlyrics _sad(MP3_160K).mp3",
+        10: "som/Uski Aankhon Mein Faila Kajal _ Kashish _ Trending Song _songlyrics _fypシ _viralshort _trendingreels(MP3_160K).mp3"
+    };
+    const numberBtns = document.querySelectorAll('.number-btn');
+    const photoModal = document.getElementById('photoModal');
+    const closePhotoModal = document.getElementById('closePhotoModal');
+    const modalPhoto = document.getElementById('modalPhoto');
+    const modalAudio = document.getElementById('modalAudio');
+    const audioSource = document.getElementById('audioSource');
+
+    numberBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const num = btn.getAttribute('data-num');
+            modalPhoto.src = photoMap[num];
+            audioSource.src = musicMap[num];
+            modalAudio.load();
+            photoModal.style.display = 'flex';
+            setTimeout(() => { modalAudio.play(); }, 100); // Ensure autoplay
+        });
+    });
+    closePhotoModal.addEventListener('click', () => {
+    photoModal.style.display = 'none';
+    modalAudio.pause();
+    modalAudio.currentTime = 0;
+    });
+    // Close modal when clicking outside content
+    photoModal.addEventListener('click', (e) => {
+        if (e.target === photoModal) {
+            photoModal.style.display = 'none';
+            modalAudio.pause();
+            modalAudio.currentTime = 0;
+        }
+    });
+    
+
+</script>
+</html>
